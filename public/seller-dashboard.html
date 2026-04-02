@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard - AgriConnect</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🌾 AgriConnect</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="#" class="nav-user">
+                    👤 <span id="sellerNameDisplay">Seller</span>
+                    <ul class="dropdown">
+                        <li><a href="seller-dashboard.html">Dashboard</a></li>
+                        <li><a href="seller-products.html">Products</a></li>
+                        <li><a href="seller-orders.html">Orders</a></li>
+                        <li><a href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <h3>Menu</h3>
+                <ul>
+                    <li><a href="seller-dashboard.html" class="active">📊 Dashboard</a></li>
+                    <li><a href="seller-products.html">📦 Products</a></li>
+                    <li><a href="seller-orders.html">📋 Orders</a></li>
+                    <li><a href="seller-analytics.html">📈 Analytics</a></li>
+                    <li><a href="seller-profile.html">⚙️ Profile Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="content-header">
+                <h2>Welcome, <span id="sellerName">Seller</span>! 👋</h2>
+                <p class="subtitle">Manage your farm products and orders</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Total Products</h4>
+                    <p class="stat-number" id="totalProducts">0</p>
+                    <p class="stat-label">Listed</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Orders</h4>
+                    <p class="stat-number" id="totalOrders">0</p>
+                    <p class="stat-label">All time</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Sales</h4>
+                    <p class="stat-number" id="totalSales">₱0</p>
+                    <p class="stat-label">Revenue</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Pending Orders</h4>
+                    <p class="stat-number" id="pendingOrders">0</p>
+                    <p class="stat-label">Awaiting processing</p>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h3>Recent Orders</h3>
+                    <a href="seller-orders.html" class="btn btn-small">View All</a>
+                </div>
+                <div id="recentOrdersTable" class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Buyer</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrdersBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 20px;">No recent orders</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="dashboard-section">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions">
+                    <a href="seller-products.html?action=add" class="action-card">
+                        <div class="action-icon">➕</div>
+                        <h4>Add New Product</h4>
+                        <p>List a new product</p>
+                    </a>
+                    <a href="seller-orders.html" class="action-card">
+                        <div class="action-icon">📦</div>
+                        <h4>Manage Orders</h4>
+                        <p>View and process orders</p>
+                    </a>
+                    <a href="seller-profile.html" class="action-card">
+                        <div class="action-icon">⚙️</div>
+                        <h4>Edit Profile</h4>
+                        <p>Update your information</p>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/api-client.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/seller-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - AgriConnect</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🌾 AgriConnect</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="#" class="nav-user">
+                    👤 <span id="sellerNameDisplay">Seller</span>
+                    <ul class="dropdown">
+                        <li><a href="seller-dashboard.html">Dashboard</a></li>
+                        <li><a href="seller-products.html">Products</a></li>
+                        <li><a href="seller-orders.html">Orders</a></li>
+                        <li><a href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <h3>Menu</h3>
+                <ul>
+                    <li><a href="seller-dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="seller-products.html">📦 Products</a></li>
+                    <li><a href="seller-orders.html">📋 Orders</a></li>
+                    <li><a href="seller-analytics.html" class="active">📈 Analytics</a></li>
+                    <li><a href="seller-profile.html">⚙️ Profile Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="dashboard-content">
+            <div class="content-header">
+                <h2>Sales Analytics</h2>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Total Revenue</h4>
+                    <p class="stat-number">₱24,500</p>
+                    <p class="stat-label">This month</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Orders</h4>
+                    <p class="stat-number">45</p>
+                    <p class="stat-label">Completed orders</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Average Order Value</h4>
+                    <p class="stat-number">₱544</p>
+                    <p class="stat-label">Per transaction</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Customer Rating</h4>
+                    <p class="stat-number">4.8/5 ⭐</p>
+                    <p class="stat-label">Based on reviews</p>
+                </div>
+            </div>
+
+            <div class="dashboard-section" style="margin-top: 2rem;">
+                <h3>Sales Trends (This Month)</h3>
+                <div style="background: #f3f4f6; padding: 2rem; border-radius: 0.75rem; text-align: center; color: #6b7280;">
+                    <p>Chart visualization will be added here</p>
+                    <p style="font-size: 0.875rem; margin-top: 1rem;">Daily sales data for January 2026</p>
+                </div>
+            </div>
+
+            <div class="dashboard-section" style="margin-top: 2rem;">
+                <h3>Top Selling Products</h3>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Units Sold</th>
+                                <th>Revenue</th>
+                                <th>Avg Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Fresh Tomatoes</td>
+                                <td>120</td>
+                                <td>₱5,400</td>
+                                <td>4.7/5 ⭐</td>
+                            </tr>
+                            <tr>
+                                <td>Imported Cheese</td>
+                                <td>45</td>
+                                <td>₱6,750</td>
+                                <td>4.9/5 ⭐</td>
+                            </tr>
+                            <tr>
+                                <td>Organic Rice</td>
+                                <td>200</td>
+                                <td>₱7,000</td>
+                                <td>4.6/5 ⭐</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/auth.js"></script>
+</body>
+</html>

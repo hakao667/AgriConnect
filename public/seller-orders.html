@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders - AgriConnect</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🌾 AgriConnect</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="#" class="nav-user">
+                    👤 <span id="sellerNameDisplay">Seller</span>
+                    <ul class="dropdown">
+                        <li><a href="seller-dashboard.html">Dashboard</a></li>
+                        <li><a href="seller-products.html">Products</a></li>
+                        <li><a href="seller-orders.html">Orders</a></li>
+                        <li><a href="seller-profile.html">⚙️ Profile Settings</a></li>
+                        <li><a href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <h3>Menu</h3>
+                <ul>
+                    <li><a href="seller-dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="seller-products.html">📦 Products</a></li>
+                    <li><a href="seller-orders.html" class="active">📋 Orders</a></li>
+                    <li><a href="seller-analytics.html">📈 Analytics</a></li>
+                    <li><a href="seller-profile.html">⚙️ Profile Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="content-header">
+                <h2>Manage Orders</h2>
+            </div>
+
+            <!-- Filter Options -->
+            <div class="orders-filter">
+                <button class="filter-btn active" data-status="all" onclick="filterOrders('all')">All Orders</button>
+                <button class="filter-btn" data-status="pending" onclick="filterOrders('pending')">Pending</button>
+                <button class="filter-btn" data-status="confirmed" onclick="filterOrders('confirmed')">Confirmed</button>
+                <button class="filter-btn" data-status="shipped" onclick="filterOrders('shipped')">Shipped</button>
+                <button class="filter-btn" data-status="delivered" onclick="filterOrders('delivered')">Delivered</button>
+                <button class="filter-btn" data-status="cancelled" onclick="filterOrders('cancelled')">Cancelled</button>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="orders-table">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Buyer Name</th>
+                                <th>Email</th>
+                                <th>Product(s)</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Order Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <tr>
+                                <td colspan="8" style="text-align: center; padding: 30px;">No orders yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderDetailsModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeOrderModal()">&times;</span>
+            <h2>Order Details</h2>
+            
+            <div class="order-details-container">
+                <div class="order-info">
+                    <div class="info-row">
+                        <span class="label">Order Number:</span>
+                        <strong id="detailOrderNumber"></strong>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Order Date:</span>
+                        <span id="detailOrderDate"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Status:</span>
+                        <span id="detailOrderStatus" class="status-badge"></span>
+                    </div>
+                </div>
+
+                <div class="buyer-info">
+                    <h3>Buyer Information</h3>
+                    <div class="info-row">
+                        <span class="label">Name:</span>
+                        <span id="detailBuyerName"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Email:</span>
+                        <span id="detailBuyerEmail"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Phone:</span>
+                        <span id="detailBuyerPhone"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Address:</span>
+                        <span id="detailBuyerAddress"></span>
+                    </div>
+                </div>
+
+                <div class="order-items">
+                    <h3>Order Items</h3>
+                    <div id="detailOrderItems" class="items-list">
+                        <!-- Items will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="order-total">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="detailSubtotal"></span>
+                    </div>
+                    <div class="total-row">
+                        <span>Shipping:</span>
+                        <span id="detailShipping"></span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax:</span>
+                        <span id="detailTax"></span>
+                    </div>
+                    <div class="total-row final">
+                        <span>Total:</span>
+                        <span id="detailTotal"></span>
+                    </div>
+                </div>
+
+                <div class="order-actions">
+                    <select id="statusUpdate" class="form-control">
+                        <option value="">Update Status...</option>
+                        <option value="confirmed">Confirm Order</option>
+                        <option value="shipped">Mark as Shipped</option>
+                        <option value="delivered">Mark as Delivered</option>
+                        <option value="cancelled">Cancel Order</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="updateOrderStatus()">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api-client.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/seller-orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Dashboard - AgriConnect</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🌾 AgriConnect</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="#" class="nav-user">
+                    👤 <span id="userNameDisplay">Buyer</span>
+                    <ul class="dropdown">
+                        <li><a href="buyer-dashboard.html">Dashboard</a></li>
+                        <li><a href="buyer-orders.html">My Orders</a></li>
+                        <li><a href="buyer-profile.html">Profile</a></li>
+                        <li><a href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                </a></li>
+                <li><a href="buyer-cart.html" class="cart-icon">🛒 Cart (<span id="cartCount">0</span>)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Filters</h3>
+            </div>
+            <div class="filter-section">
+                <h4>Search</h4>
+                <input type="text" id="searchInput" placeholder="Search products..." class="filter-input">
+            </div>
+            <div class="filter-section">
+                <h4>Category</h4>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="vegetables"> Vegetables
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="fruits"> Fruits
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="grains"> Grains
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="dairy"> Dairy
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" value="other"> Other
+                </label>
+            </div>
+            <div class="filter-section">
+                <h4>Price Range</h4>
+                <input type="range" id="priceRange" min="0" max="1000" class="filter-input">
+                <p>Max Price: <span id="priceValue">₱1000</span></p>
+            </div>
+            <div class="filter-section">
+                <h4>Location</h4>
+                <input type="text" id="locationFilter" placeholder="Enter city..." class="filter-input">
+            </div>
+            <button class="btn btn-secondary btn-block" onclick="resetFilters()">Reset Filters</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="content-header">
+                <h2>Browse Fresh Farm Products</h2>
+                <div class="sort-controls">
+                    <label for="sortBy">Sort by:</label>
+                    <select id="sortBy" onchange="applySortFilter()">
+                        <option value="newest">Newest</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="products-grid">
+                <!-- Products will be loaded here by JavaScript -->
+                <div class="loading">Loading products...</div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="btn" onclick="previousPage()">← Previous</button>
+                <span id="pageInfo">Page 1</span>
+                <button class="btn" onclick="nextPage()">Next →</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProductModal()">&times;</span>
+            <div class="product-modal-body">
+                <img id="modalProductImage" src="" alt="Product" class="modal-product-image">
+                <div class="modal-product-info">
+                    <h2 id="modalProductName"></h2>
+                    <p class="product-seller" id="modalProductSeller"></p>
+                    <p id="modalProductDescription"></p>
+                    <div class="product-details">
+                        <p><strong>Price:</strong> <span id="modalProductPrice"></span></p>
+                        <p><strong>Available Quantity:</strong> <span id="modalProductQuantity"></span></p>
+                        <p><strong>Location:</strong> <span id="modalProductLocation"></span></p>
+                    </div>
+                    <div class="modal-actions">
+                        <input type="number" id="quantityInput" min="1" value="1" class="quantity-input">
+                        <button class="btn btn-primary" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api-client.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/buyer-dashboard.js"></script>
+</body>
+</html>

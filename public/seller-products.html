@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products - AgriConnect</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🌾 AgriConnect</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="#" class="nav-user">
+                    👤 <span id="sellerNameDisplay">Seller</span>
+                    <ul class="dropdown">
+                        <li><a href="seller-dashboard.html">Dashboard</a></li>
+                        <li><a href="seller-products.html">Products</a></li>
+                        <li><a href="seller-orders.html">Orders</a></li>
+                        <li><a href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <h3>Menu</h3>
+                <ul>
+                    <li><a href="seller-dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="seller-products.html" class="active">📦 Products</a></li>
+                    <li><a href="seller-orders.html">📋 Orders</a></li>
+                    <li><a href="seller-analytics.html">📈 Analytics</a></li>
+                    <li><a href="seller-profile.html">⚙️ Profile Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="content-header">
+                <h2>Manage Products</h2>
+                <button class="btn btn-primary" onclick="openAddProductModal()">+ Add New Product</button>
+            </div>
+
+            <!-- Products List -->
+            <div class="products-table">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Status</th>
+                                <th>Added Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 30px;">
+                                    <p>No products yet. <a href="#" onclick="openAddProductModal()">Add your first product</a></p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeProductModal()">&times;</span>
+            <h2 id="modalTitle">Add New Product</h2>
+            
+            <form id="productForm" class="form-grid">
+                <div class="form-group">
+                    <label for="productName">Product Name *</label>
+                    <input type="text" id="productName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Grains">Grains</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Meat">Meat</option>
+                        <option value="Organic">Organic</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Price (₱) *</label>
+                    <input type="number" id="price" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity in Stock *</label>
+                    <input type="number" id="quantity" min="0" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Description *</label>
+                    <textarea id="description" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="unit">Unit of Measurement</label>
+                    <select id="unit">
+                        <option value="kg">Kilogram (kg)</option>
+                        <option value="lb">Pound (lb)</option>
+                        <option value="pcs">Pieces (pcs)</option>
+                        <option value="box">Box</option>
+                        <option value="bag">Bag</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Product Image</label>
+                    <div class="image-upload">
+                        <input type="file" id="image" accept="image/*">
+                        <div id="imagePreview" class="image-preview"></div>
+                    </div>
+                </div>
+
+                <div class="form-actions full-width">
+                    <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/api-client.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/seller-products.js"></script>
+</body>
+</html>

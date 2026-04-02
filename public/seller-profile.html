@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings - AgriConnect</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🌾 AgriConnect</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="#" class="nav-user">
+                    👤 <span id="sellerNameDisplay">Seller</span>
+                    <ul class="dropdown">
+                        <li><a href="seller-dashboard.html">Dashboard</a></li>
+                        <li><a href="seller-products.html">Products</a></li>
+                        <li><a href="seller-orders.html">Orders</a></li>
+                        <li><a href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <h3>Menu</h3>
+                <ul>
+                    <li><a href="seller-dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="seller-products.html">📦 Products</a></li>
+                    <li><a href="seller-orders.html">📋 Orders</a></li>
+                    <li><a href="seller-analytics.html">📈 Analytics</a></li>
+                    <li><a href="seller-profile.html" class="active">⚙️ Profile Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="dashboard-content">
+            <div class="content-header">
+                <h2>Profile Settings</h2>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); max-width: 600px;">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="width: 100px; height: 100px; background: var(--light-gray); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem;">👨‍🌾</div>
+                    <h3 id="profileName">Farm Name</h3>
+                </div>
+
+                <form id="profileForm" class="form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">City/Location</label>
+                        <input type="text" id="location">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">Farm Description</label>
+                        <textarea id="bio" rows="4" placeholder="Tell customers about your farm..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+                </form>
+
+                <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+                <h3>Change Password</h3>
+                <form id="passwordForm" class="form" style="margin-top: 1rem;">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary btn-block">Update Password</button>
+                </form>
+
+                <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+                <div style="background: #fee2e2; border: 1px solid #fecaca; padding: 1rem; border-radius: 0.5rem;">
+                    <h4 style="color: #991b1b; margin-top: 0;">Danger Zone</h4>
+                    <p style="color: #7f1d1d; margin: 0.5rem 0;">Once you delete your account, there is no going back. Please be certain.</p>
+                    <button type="button" class="btn btn-danger" onclick="if(confirm('Are you absolutely sure? This action cannot be undone.')) { deleteAccount(); }">Delete Account</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api-client.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/seller-profile.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - AgriConnect</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🌾 AgriConnect</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="buyer-dashboard.html">Shop</a></li>
+                <li><a href="#" class="nav-user">
+                    👤 <span id="userNameDisplay">Buyer</span>
+                    <ul class="dropdown">
+                        <li><a href="buyer-dashboard.html">Dashboard</a></li>
+                        <li><a href="buyer-orders.html">My Orders</a></li>
+                        <li><a href="buyer-profile.html">Profile</a></li>
+                        <li><a href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <h1>📦 My Orders</h1>
+
+        <div class="orders-container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <div class="orders-filter">
+                    <button class="filter-btn active" data-status="all" onclick="filterOrders('all')">All Orders</button>
+                    <button class="filter-btn" data-status="pending" onclick="filterOrders('pending')">Pending</button>
+                    <button class="filter-btn" data-status="confirmed" onclick="filterOrders('confirmed')">Confirmed</button>
+                    <button class="filter-btn" data-status="shipped" onclick="filterOrders('shipped')">Shipped</button>
+                    <button class="filter-btn" data-status="delivered" onclick="filterOrders('delivered')">Delivered</button>
+                    <button class="filter-btn" data-status="cancelled" onclick="filterOrders('cancelled')">Cancelled</button>
+                </div>
+                <button class="btn" onclick="loadOrders()" style="background: #3b82f6; color: white; padding: 0.5rem 1rem;">🔄 Refresh Status</button>
+            </div>
+
+            <div id="ordersEmpty" class="empty-state">
+                <p>No orders yet. <a href="buyer-dashboard.html">Start shopping</a></p>
+            </div>
+
+            <div id="ordersList" class="orders-list">
+                <!-- Orders will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderDetailsModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeOrderModal()">&times;</span>
+            <div class="order-details">
+                <h2>Order Tracking & Details</h2>
+                
+                <!-- Order Tracking Timeline -->
+                <div class="order-tracking-section">
+                    <h3 style="margin-bottom: 1.5rem;">📍 Order Progress</h3>
+                    <div class="tracking-timeline" id="trackingTimeline">
+                        <!-- Timeline will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Order Information -->
+                <div style="background: #f9fafb; padding: 1.5rem; border-radius: 0.5rem; margin-top: 2rem;">
+                    <h3 style="margin-top: 0;">Order Information</h3>
+                    <div class="order-detail-row">
+                        <span>Order Number:</span>
+                        <strong id="detailOrderNumber"></strong>
+                    </div>
+                    <div class="order-detail-row">
+                        <span>Order Date:</span>
+                        <span id="detailOrderDate"></span>
+                    </div>
+                    <div class="order-detail-row">
+                        <span>Estimated Delivery:</span>
+                        <span id="detailEstimatedDelivery"></span>
+                    </div>
+                    <div class="order-detail-row">
+                        <span>Delivery Address:</span>
+                        <span id="detailDeliveryAddress"></span>
+                    </div>
+                </div>
+
+                <!-- Order Items -->
+                <div style="margin-top: 2rem;">
+                    <h3>Items in this Order</h3>
+                    <div id="detailOrderItems" class="detail-items">
+                        <!-- Items will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid #e5e7eb;">
+                    <div class="order-detail-row" style="font-size: 1.1em;">
+                        <span>Total Amount:</span>
+                        <span id="detailOrderTotal" style="font-weight: bold; font-size: 1.2em;"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .tracking-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-step {
+            display: flex;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-step.completed .step-marker {
+            background: #10b981;
+            color: white;
+            border: 3px solid #10b981;
+        }
+
+        .timeline-step.completed .step-marker::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .timeline-step.active .step-marker {
+            background: #3b82f6;
+            color: white;
+            border: 3px solid #3b82f6;
+            animation: pulse 2s infinite;
+        }
+
+        .timeline-step.pending .step-marker {
+            background: #e5e7eb;
+            border: 3px solid #9ca3af;
+            color: #6b7280;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+        }
+
+        .step-marker {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-content {
+            margin-left: 1.5rem;
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-date {
+            color: #6b7280;
+            font-size: 0.875em;
+        }
+
+        .step-connector {
+            position: absolute;
+            left: 24px;
+            top: 50px;
+            width: 2px;
+            height: 2rem;
+            background: #e5e7eb;
+            z-index: 1;
+        }
+
+        .timeline-step.completed .step-connector {
+            background: #10b981;
+        }
+
+        .timeline-step:last-child .step-connector {
+            display: none;
+        }
+
+        .modal-large {
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .order-tracking-section {
+            background: #f0fdf4;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #10b981;
+        }
+    </style>
+
+    <script src="../js/api-client.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/buyer-orders.js"></script>
+</body>
+</html>
